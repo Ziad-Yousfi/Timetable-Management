@@ -1,10 +1,15 @@
 package entities;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 // Entity representing a professor with their dedicated subjects
-public class Professor {
+// Implements Serializable for data persistence to .txt files
+public class Professor implements Serializable {
+
+    // Version UID for serialization compatibility
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String lastName;

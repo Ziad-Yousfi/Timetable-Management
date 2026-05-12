@@ -31,4 +31,19 @@ public class ProfessorDaoImpl implements ProfessorDao {
     public List<Professor> listAll() {
         return database;
     }
+
+    // Replaces the in-memory list with deserialized data
+    // Recalculates the auto-increment ID from the max existing ID
+    @Override
+    public void loadAll(List<Professor> list) {
+        database.clear();
+        database.addAll(list);
+        // Recalculate auto-increment to avoid ID conflicts
+        autoIncrementId = 1;
+        for (Professor p : database) {
+            if (p.getId() >= autoIncrementId) {
+                autoIncrementId = p.getId() + 1;
+            }
+        }
+    }
 }

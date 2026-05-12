@@ -1,7 +1,13 @@
 package entities;
 
+import java.io.Serializable;
+
 // Entity representing a course session
-public class Session {
+// Implements Serializable for data persistence to .txt files
+public class Session implements Serializable {
+
+    // Version UID for serialization compatibility
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String day;

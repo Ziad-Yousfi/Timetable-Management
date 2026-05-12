@@ -1,7 +1,13 @@
 package entities;
 
+import java.io.Serializable;
+
 // Entity representing a group of students (e.g., IIR3-G1)
-public class Group {
+// Implements Serializable for data persistence to .txt files
+public class Group implements Serializable {
+
+    // Version UID for serialization compatibility
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String name;

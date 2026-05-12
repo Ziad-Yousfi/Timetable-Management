@@ -31,4 +31,17 @@ public class GroupDaoImpl implements GroupDao {
     public List<Group> listAll() {
         return database;
     }
+
+    // Replaces the in-memory list with deserialized data
+    @Override
+    public void loadAll(List<Group> list) {
+        database.clear();
+        database.addAll(list);
+        autoIncrementId = 1;
+        for (Group g : database) {
+            if (g.getId() >= autoIncrementId) {
+                autoIncrementId = g.getId() + 1;
+            }
+        }
+    }
 }

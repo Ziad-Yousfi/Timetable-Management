@@ -37,4 +37,17 @@ public class SessionDaoImpl implements SessionDao {
         database.clear();
         autoIncrementId = 1; // Optional: reset ID counter
     }
+
+    // Replaces the in-memory list with deserialized data
+    @Override
+    public void loadAll(List<Session> list) {
+        database.clear();
+        database.addAll(list);
+        autoIncrementId = 1;
+        for (Session s : database) {
+            if (s.getId() >= autoIncrementId) {
+                autoIncrementId = s.getId() + 1;
+            }
+        }
+    }
 }

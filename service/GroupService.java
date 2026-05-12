@@ -24,4 +24,9 @@ public class GroupService {
     public List<Group> listAll() {
         return dao.listAll();
     }
+
+    // Loads deserialized groups into the DAO
+    public void loadAll(List<Group> list) {
+        dao.loadAll(list);
+    }
 }

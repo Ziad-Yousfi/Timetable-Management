@@ -47,4 +47,9 @@ public class ProfessorService {
     public List<Professor> listAll() {
         return dao.listAll();
     }
+
+    // Loads deserialized professors into the DAO
+    public void loadAll(List<Professor> list) {
+        dao.loadAll(list);
+    }
 }

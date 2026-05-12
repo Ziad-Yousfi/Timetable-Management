@@ -189,4 +189,9 @@ public class SessionService {
         }
         return result;
     }
+
+    // Loads deserialized sessions into the DAO
+    public void loadAll(List<Session> list) {
+        dao.loadAll(list);
+    }
 }
