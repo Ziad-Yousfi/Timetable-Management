@@ -53,7 +53,7 @@ public class MainFrame extends JFrame {
         // DATA LOADING: Try to load serialized data from .txt files
         // If files don't exist, fall back to DataInitializer test data
         // ----------------------------------------------------------------
-        boolean dataLoaded = DataSerializer.loadAll(professorService, groupService, sessionService);
+        boolean dataLoaded = DataSerializer.loadAll(professorService, groupService);
         if (!dataLoaded) {
             // No saved files found → load default test data
             DataInitializer.loadTestData(professorService, groupService, sessionService);
@@ -196,12 +196,11 @@ public class MainFrame extends JFrame {
     // =========================================================================
     private void actionSave() {
         try {
-            DataSerializer.saveAll(professorService, groupService, sessionService);
+            DataSerializer.saveAll(professorService, groupService);
             JOptionPane.showMessageDialog(this,
                     "Data saved successfully!\n\nFiles:\n"
                     + "  • data/professors.txt\n"
-                    + "  • data/groups.txt\n"
-                    + "  • data/sessions.txt",
+                    + "  • data/groups.txt",
                     "Save Complete", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this,
@@ -224,12 +223,11 @@ public class MainFrame extends JFrame {
         if (result == JFileChooser.APPROVE_OPTION) {
             try {
                 String dirPath = chooser.getSelectedFile().getAbsolutePath();
-                DataSerializer.saveAllTo(professorService, groupService, sessionService, dirPath);
+                DataSerializer.saveAllTo(professorService, groupService, dirPath);
                 JOptionPane.showMessageDialog(this,
                         "Data saved to:\n" + dirPath + "\n\nFiles:\n"
                         + "  • professors.txt\n"
-                        + "  • groups.txt\n"
-                        + "  • sessions.txt",
+                        + "  • groups.txt",
                         "Save Complete", JOptionPane.INFORMATION_MESSAGE);
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(this,
@@ -256,15 +254,14 @@ public class MainFrame extends JFrame {
                 "Confirm Load", JOptionPane.YES_NO_OPTION);
 
         if (confirm == JOptionPane.YES_OPTION) {
-            boolean success = DataSerializer.loadAll(professorService, groupService, sessionService);
+            boolean success = DataSerializer.loadAll(professorService, groupService);
             if (success) {
                 // Refresh all UI panels with the loaded data
                 refreshAllPanels();
                 JOptionPane.showMessageDialog(this,
                         "Data loaded successfully!\n\n"
                         + "  • " + professorService.listAll().size() + " professors\n"
-                        + "  • " + groupService.listAll().size() + " groups\n"
-                        + "  • " + sessionService.listAll().size() + " sessions",
+                        + "  • " + groupService.listAll().size() + " groups",
                         "Load Complete", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 JOptionPane.showMessageDialog(this,
@@ -313,7 +310,7 @@ public class MainFrame extends JFrame {
     // =========================================================================
     private void actionLoadFrom() {
         JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Choose directory containing serialized data (professors.txt, groups.txt, sessions.txt)");
+        chooser.setDialogTitle("Choose directory containing serialized data (professors.txt, groups.txt)");
         chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         chooser.setAcceptAllFileFilterUsed(false);
 
@@ -327,22 +324,20 @@ public class MainFrame extends JFrame {
 
             if (confirm == JOptionPane.YES_OPTION) {
                 boolean success = DataSerializer.loadAllFrom(
-                        professorService, groupService, sessionService, dirPath);
+                        professorService, groupService, dirPath);
                 if (success) {
                     refreshAllPanels();
                     JOptionPane.showMessageDialog(this,
                             "Data loaded from:\n" + dirPath + "\n\n"
                             + "  • " + professorService.listAll().size() + " professors\n"
-                            + "  • " + groupService.listAll().size() + " groups\n"
-                            + "  • " + sessionService.listAll().size() + " sessions",
+                            + "  • " + groupService.listAll().size() + " groups",
                             "Load Complete", JOptionPane.INFORMATION_MESSAGE);
                 } else {
                     JOptionPane.showMessageDialog(this,
                             "Error: The selected directory must contain:\n"
                             + "  • professors.txt\n"
-                            + "  • groups.txt\n"
-                            + "  • sessions.txt\n\n"
-                            + "Make sure all 3 files are present and not corrupted.",
+                            + "  • groups.txt\n\n"
+                            + "Make sure both files are present and not corrupted.",
                             "Load Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
