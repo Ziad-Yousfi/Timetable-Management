@@ -20,16 +20,14 @@ public class DataSerializer {
     // File paths for each entity type
     private static final String PROFESSORS_FILE = DATA_DIR + File.separator + "professors.txt";
     private static final String GROUPS_FILE     = DATA_DIR + File.separator + "groups.txt";
-    private static final String SESSIONS_FILE   = DATA_DIR + File.separator + "sessions.txt";
 
     // -------------------------------------------------------------------------
-    // SAVE ALL: Serializes professors, groups and sessions to .txt files
+    // SAVE ALL: Serializes professors and groups to .txt files
     // Uses ObjectOutputStream for Java binary serialization
     // -------------------------------------------------------------------------
     @SuppressWarnings("unchecked")
     public static void saveAll(ProfessorService profService,
-                               GroupService groupService,
-                               SessionService sessionService) throws IOException {
+                               GroupService groupService) throws IOException {
 
         // Create data directory if it doesn't exist
         File dir = new File(DATA_DIR);
@@ -49,23 +47,16 @@ public class DataSerializer {
             oos.writeObject(new ArrayList<Group>(groupService.listAll()));
         }
 
-        // Serialize sessions list
-        try (ObjectOutputStream oos = new ObjectOutputStream(
-                new FileOutputStream(SESSIONS_FILE))) {
-            oos.writeObject(new ArrayList<Session>(sessionService.listAll()));
-        }
-
         System.out.println("[DataSerializer] Data saved to " + DATA_DIR + "/");
     }
 
     // -------------------------------------------------------------------------
-    // LOAD ALL: Deserializes professors, groups and sessions from .txt files
+    // LOAD ALL: Deserializes professors and groups from .txt files
     // Returns true if loading succeeded, false otherwise
     // -------------------------------------------------------------------------
     @SuppressWarnings("unchecked")
     public static boolean loadAll(ProfessorService profService,
-                                  GroupService groupService,
-                                  SessionService sessionService) {
+                                  GroupService groupService) {
 
         // Check if files exist before attempting to load
         if (!dataFilesExist()) {
@@ -88,22 +79,13 @@ public class DataSerializer {
                 groups = (List<Group>) ois.readObject();
             }
 
-            // Deserialize sessions
-            List<Session> sessions;
-            try (ObjectInputStream ois = new ObjectInputStream(
-                    new FileInputStream(SESSIONS_FILE))) {
-                sessions = (List<Session>) ois.readObject();
-            }
-
             // Inject deserialized data into services (and through them, into DAOs)
             profService.loadAll(professors);
             groupService.loadAll(groups);
-            sessionService.loadAll(sessions);
 
             System.out.println("[DataSerializer] Data loaded: "
                     + professors.size() + " professors, "
-                    + groups.size() + " groups, "
-                    + sessions.size() + " sessions.");
+                    + groups.size() + " groups.");
             return true;
 
         } catch (IOException | ClassNotFoundException e) {
@@ -118,8 +100,7 @@ public class DataSerializer {
     // -------------------------------------------------------------------------
     public static boolean dataFilesExist() {
         return new File(PROFESSORS_FILE).exists()
-            && new File(GROUPS_FILE).exists()
-            && new File(SESSIONS_FILE).exists();
+            && new File(GROUPS_FILE).exists();
     }
 
     // -------------------------------------------------------------------------
@@ -128,7 +109,6 @@ public class DataSerializer {
     @SuppressWarnings("unchecked")
     public static void saveAllTo(ProfessorService profService,
                                  GroupService groupService,
-                                 SessionService sessionService,
                                  String dirPath) throws IOException {
 
         // Create directory if it doesn't exist
@@ -139,7 +119,6 @@ public class DataSerializer {
 
         String profFile    = dirPath + File.separator + "professors.txt";
         String groupFile   = dirPath + File.separator + "groups.txt";
-        String sessionFile = dirPath + File.separator + "sessions.txt";
 
         // Serialize professors
         try (ObjectOutputStream oos = new ObjectOutputStream(
@@ -153,12 +132,6 @@ public class DataSerializer {
             oos.writeObject(new ArrayList<Group>(groupService.listAll()));
         }
 
-        // Serialize sessions
-        try (ObjectOutputStream oos = new ObjectOutputStream(
-                new FileOutputStream(sessionFile))) {
-            oos.writeObject(new ArrayList<Session>(sessionService.listAll()));
-        }
-
         System.out.println("[DataSerializer] Data saved to: " + dirPath);
     }
 
@@ -169,17 +142,14 @@ public class DataSerializer {
     @SuppressWarnings("unchecked")
     public static boolean loadAllFrom(ProfessorService profService,
                                       GroupService groupService,
-                                      SessionService sessionService,
                                       String dirPath) {
 
         String profFile    = dirPath + File.separator + "professors.txt";
         String groupFile   = dirPath + File.separator + "groups.txt";
-        String sessionFile = dirPath + File.separator + "sessions.txt";
 
         // Check that files exist in the chosen directory
         if (!new File(profFile).exists()
-                || !new File(groupFile).exists()
-                || !new File(sessionFile).exists()) {
+                || !new File(groupFile).exists()) {
             System.err.println("[DataSerializer] Missing files in: " + dirPath);
             return false;
         }
@@ -199,22 +169,13 @@ public class DataSerializer {
                 groups = (List<Group>) ois.readObject();
             }
 
-            // Deserialize sessions
-            List<Session> sessions;
-            try (ObjectInputStream ois = new ObjectInputStream(
-                    new FileInputStream(sessionFile))) {
-                sessions = (List<Session>) ois.readObject();
-            }
-
             // Inject into services
             profService.loadAll(professors);
             groupService.loadAll(groups);
-            sessionService.loadAll(sessions);
 
             System.out.println("[DataSerializer] Data loaded from: " + dirPath
                     + " (" + professors.size() + " profs, "
-                    + groups.size() + " groups, "
-                    + sessions.size() + " sessions)");
+                    + groups.size() + " groups)");
             return true;
 
         } catch (IOException | ClassNotFoundException e) {
@@ -259,18 +220,6 @@ public class DataSerializer {
             pw.println("----------------------------------------------------------------");
             for (Group g : groupService.listAll()) {
                 pw.println(String.format("%-5d %s", g.getId(), g.getName()));
-            }
-            pw.println();
-
-            // ---- Sessions section ----
-            pw.println("========================= SESSIONS =============================");
-            pw.println(String.format("%-10s %-15s %-20s %-15s %s",
-                    "Day", "Time", "Subject", "Professor", "Group"));
-            pw.println("----------------------------------------------------------------");
-            for (Session s : sessionService.listAll()) {
-                pw.println(String.format("%-10s %-15s %-20s %-15s %s",
-                        s.getDay(), s.getStartTime() + "-" + s.getEndTime(),
-                        s.getSubject(), s.getProfessor().getLastName(), s.getGroup().getName()));
             }
             pw.println();
 
