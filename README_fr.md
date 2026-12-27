@@ -1,4 +1,13 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Logo" width="140" />
+
 # Gestion d'Emploi du Temps - EMSI Rabat
+
+<img src="https://img.shields.io/badge/Java%208%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 8+" />
+<img src="https://img.shields.io/badge/Swing-5382A1?style=for-the-badge&logo=openjdk&logoColor=white" alt="Swing" />
+
+</div>
 
 [![fr](https://img.shields.io/badge/lang-fr-red.svg)](README_fr.md)
 [![en](https://img.shields.io/badge/lang-en-blue.svg)](README.md)
