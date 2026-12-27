@@ -4,13 +4,13 @@
 
 # Gestion d'Emploi du Temps - EMSI Rabat
 
-<img src="https://img.shields.io/badge/Java%208%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 8+" />
-<img src="https://img.shields.io/badge/Swing-5382A1?style=for-the-badge&logo=openjdk&logoColor=white" alt="Swing" />
+<img src="assets/badges/java-8-plus.svg" alt="Java 8+" />
+<img src="assets/badges/swing.svg" alt="Swing" />
 
 </div>
 
-[![fr](https://img.shields.io/badge/lang-fr-red.svg)](README_fr.md)
-[![en](https://img.shields.io/badge/lang-en-blue.svg)](README.md)
+[![fr](assets/badges/lang-fr.svg)](README_fr.md)
+[![en](assets/badges/lang-en.svg)](README.md)
 
 Une application bureau Java légère et simple, construite avec Swing, pour la gestion des emplois du temps universitaires. Cette application implémente une architecture en 4 couches (dao, entities, service, ui) et est conçue pour gérer la logique de planification académique sans dépendance à une base de données externe (utilise le stockage en mémoire pour faciliter les tests).
 
